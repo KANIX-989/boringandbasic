@@ -292,7 +292,7 @@ img {
 ========================================= */
 .sequence-section {
   position: relative;
-  height: 500vh;
+  height: 360vh;
   background-color: var(--bg);
 }
 
@@ -312,7 +312,6 @@ img {
   display: block;
   width: 100%;
   height: 100%;
-  filter: url(#crispFrame) contrast(1.035) saturate(1.04);
   transform: translateZ(0);
   will-change: transform;
 }
@@ -1676,7 +1675,7 @@ img {
     --bg: #edebdc;
   }
   .sequence-section {
-    height: 600vh;
+    height: 420vh;
   }
   .chapter-nav {
     right: 10px;
