@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Boring and Basic — Professional Skincare</title>
+  <meta name="description" content="Boring and Basic Vitamin C Serum scroll experience and clinical skincare store." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Scroll progress hairline -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Preloader for frame sequence -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <div class="preloader-inner">
+      <p class="preloader-kicker">CLINICAL TRANSPARENCY</p>
+      <h1 class="preloader-title">BORING AND BASIC</h1>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill" id="preloaderFill"></div>
+      </div>
+      <p class="preloader-meta" id="preloaderText">PREPARING EXPERIENCE · 0%</p>
+    </div>
+  </div>
+
+  <!-- Unified Announcement Bar -->
+  <div class="announcement-bar">
+    Kit as Gift (Over ₹1399) — Only on App Purchases! &nbsp;|&nbsp; Upto 33% OFF + Freebies
+  </div>
+
+  <!-- Unified Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand-logo" aria-label="Boring and Basic Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-wordmark">BORING AND BASIC</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="#products" class="nav-link is-active">Shop</a>
+          <a href="#concerns" class="nav-link">Concerns</a>
+          <a href="#bundle" class="nav-link">Bundles</a>
+          <a href="#trust" class="nav-link">Science</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="search-wrap" role="search">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input type="text" id="productSearch" class="search-input" placeholder="Search formulations..." aria-label="Search formulations" />
+        </div>
+        <button type="button" class="header-icon-btn hide-mobile" id="accountBtn" aria-label="Account">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span>Account</span>
+        </button>
+        <button type="button" class="cart-trigger" id="bagTrigger" aria-controls="bagDrawer" aria-expanded="false">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          <span class="cart-label">Cart</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. SCROLL-BASED ANIMATION HERO (105 Laptop / 100 Mobile frames) -->
+    <section class="sequence-section" id="sequenceSection" aria-label="Vitamin C Serum scroll experience">
+      <div class="sequence-sticky">
+        <canvas id="frameCanvas" aria-label="Boring and Basic Vitamin C Serum animation"></canvas>
+
+        <!-- Chapter navigation rail -->
+        <aside class="chapter-nav" aria-label="Story chapters">
+          <button type="button" class="chapter-btn is-active" data-progress="0.00" title="Hero">
+            <span class="chapter-index">01</span>
+            <span class="chapter-label">HERO</span>
+          </button>
+          <button type="button" class="chapter-btn" data-progress="0.30" title="Daily Radiance">
+            <span class="chapter-index">02</span>
+            <span class="chapter-label">RADIANCE</span>
+          </button>
+          <button type="button" class="chapter-btn" data-progress="0.52" title="Pure Glow">
+            <span class="chapter-index">03</span>
+            <span class="chapter-label">PURE GLOW</span>
+          </button>
+          <button type="button" class="chapter-btn" data-progress="0.78" title="Texture & Formula">
+            <span class="chapter-index">04</span>
+            <span class="chapter-label">TEXTURE</span>
+          </button>
+          <button type="button" class="chapter-btn" data-progress="0.98" title="Shop Products">
+            <span class="chapter-index">05</span>
+            <span class="chapter-label">SHOP</span>
+          </button>
+        </aside>
+
+        <!-- Minimal floating HUD synced with sequence -->
+        <div class="sequence-hud">
+          <span class="devanagari-hint" id="hudHint" aria-label="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें ↓</span>
+          <div class="hero-cta-stack" id="heroCtaStack">
+            <button type="button" class="hero-pill hero-pill-primary" id="heroShopNowBtn">Shop Now</button>
+            <button type="button" class="hero-pill hero-pill-secondary" id="heroAskAiBtn">Ask AI</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OUR DISCOUNTED PRODUCTS COVERFLOW STAGE -->
+    <section class="discounted-section" id="discounted" aria-label="Our Discounted Products">
+      <div class="container">
+        <div class="disc-heading-wrap">
+          <span class="kicker is-terracotta-kicker">LIMITED TIME OFFERS</span>
+          <h2 class="section-title">Our Discounted Products</h2>
+        </div>
+
+        <div class="disc-showcase" id="discShowcase">
+          <!-- Active Product Title centered above the stage -->
+          <div class="disc-active-meta">
+            <h3 class="disc-active-title" id="discActiveTitle">Vitamin B5 10% Moisturizer</h3>
+            <p class="disc-active-sub" id="discActiveSub">Lightweight &amp; Oil Free · 50g</p>
+          </div>
+
+          <!-- Center Stage with left preview, < arrow, hero product, > arrow, right preview -->
+          <div class="disc-stage" id="discStage">
+            <button type="button" class="disc-nav disc-prev" id="discPrevBtn" aria-label="Previous discounted product">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            </button>
+
+            <div class="disc-track" id="discTrack" aria-live="polite"></div>
+
+            <button type="button" class="disc-nav disc-next" id="discNextBtn" aria-label="Next discounted product">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <div class="disc-shelf-line" aria-hidden="true"></div>
+          </div>
+
+          <!-- Centered price + Add to Cart directly under center bottle -->
+          <div class="disc-cta-wrap">
+            <div class="disc-price-row">
+              <span class="disc-price-now" id="discPriceNow">₹297</span>
+              <span class="disc-price-was" id="discPriceWas">₹349</span>
+              <span class="disc-off-pill" id="discOffPill">15% OFF</span>
+            </div>
+            <button type="button" class="disc-add-btn" id="discAddBtn">ADD TO CART</button>
+            <div class="disc-dots" id="discDots" aria-label="Slide indicators"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BEST SELLERS -->
+    <section class="bridge-section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">CLINICAL EFFICACY</span>
+            <h2 class="section-title">Our Best Sellers</h2>
+          </div>
+          <a href="#products" class="underline-link" id="viewAllBtn">View all products</a>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Product 1 -->
+          <article class="product-card" data-name="Salicylic Acid + LHA 2% Cleanser Acne Breakouts Oiliness">
+            <div>
+              <div class="product-media">
+                <img src="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_cleanser_bottle_in_minimalist_style_exactly_like_1/screen.png" alt="Salicylic Acid + LHA 2% Cleanser" loading="lazy" />
+              </div>
+              <span class="product-tag">Acne, Breakouts &amp; Oiliness</span>
+              <h3 class="product-title">Salicylic Acid + LHA 2% Cleanser</h3>
+              <p class="product-meta">Boring and Basic Skin Science · 100ml</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-wrap">
+                <span class="price-now">₹254</span>
+                <span class="price-was">₹299</span>
+              </div>
+              <button type="button" class="add-btn" data-id="salicylic-cleanser" data-title="Salicylic Acid + LHA 2% Cleanser" data-price="254" data-meta="100ml · Cleanser" data-img="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_cleanser_bottle_in_minimalist_style_exactly_like_1/screen.png">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card" data-name="SPF 50 Sunscreen Sun Protection UV Damage">
+            <div>
+              <div class="product-media">
+                <img src="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_sunscreen_tube_in_minimalist_style_exactly_like/screen.png" alt="SPF 50 Sunscreen" loading="lazy" />
+              </div>
+              <span class="product-tag">Sun Protection &amp; UV Damage</span>
+              <h3 class="product-title">SPF 50 Sunscreen</h3>
+              <p class="product-meta">Broad Spectrum, PA++++ · 50g</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-wrap">
+                <span class="price-now">₹339</span>
+                <span class="price-was">₹399</span>
+              </div>
+              <button type="button" class="add-btn" data-id="spf-50" data-title="SPF 50 Sunscreen" data-price="339" data-meta="50g · Broad Spectrum PA++++" data-img="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_sunscreen_tube_in_minimalist_style_exactly_like/screen.png">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card" data-name="Vitamin B5 10% Moisturizer Damaged Barrier Dehydrated">
+            <div>
+              <div class="product-media">
+                <img src="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_moisturizer_tube_in_minimalist_style_exactly_like/screen.png" alt="Vitamin B5 10% Moisturizer" loading="lazy" />
+              </div>
+              <span class="product-tag">Damaged Barrier &amp; Dehydrated</span>
+              <h3 class="product-title">Vitamin B5 10% Moisturizer</h3>
+              <p class="product-meta">Lightweight &amp; Oil Free · 50g</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-wrap">
+                <span class="price-now">₹297</span>
+                <span class="price-was">₹349</span>
+              </div>
+              <button type="button" class="add-btn" data-id="vitamin-b5" data-title="Vitamin B5 10% Moisturizer" data-price="297" data-meta="50g · Oil Free Moisturizer" data-img="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_moisturizer_tube_in_minimalist_style_exactly_like/screen.png">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product-card" data-name="Niacinamide 10% Face Serum Acne Marks Oily Skin">
+            <div>
+              <div class="product-media">
+                <img src="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_serum_bottle_in_minimalist_style_exactly_like_the/screen.png" alt="Niacinamide 10% Face Serum" loading="lazy" />
+              </div>
+              <span class="product-tag">Acne Marks &amp; Oily Skin</span>
+              <h3 class="product-title">Niacinamide 10% Face Serum</h3>
+              <p class="product-meta">Matmarine + Zinc · 30ml</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-wrap">
+                <span class="price-now">₹509</span>
+                <span class="price-was">₹599</span>
+              </div>
+              <button type="button" class="add-btn" data-id="niacinamide-serum" data-title="Niacinamide 10% Face Serum" data-price="509" data-meta="30ml · Sebum & Tone" data-img="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_serum_bottle_in_minimalist_style_exactly_like_the/screen.png">Add to cart</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="no-results" id="noResults" hidden>No formulations matched your search. Try “Vitamin C”, “Niacinamide”, or “SPF”.</p>
+      </div>
+    </section>
+
+    <!-- 3. BUILD YOUR OWN BUNDLE SECTION -->
+    <section class="section-bundle" id="bundle">
+      <div class="container">
+        <div class="bundle-card">
+          <div class="bundle-copy">
+            <span class="kicker">CUSTOM ROUTINE</span>
+            <h2 class="section-title-md">Build Your Own Bundle!</h2>
+            <p class="body-lg">
+              Get Additional Discount <strong>UPTO 15%</strong> on custom kit + <strong>5% Cashback</strong> as Mcash.
+            </p>
+            <p class="body-sm bundle-note">
+              Pairs Cleanser + Treatment Serum + Moisturizer + SPF for complete barrier-first care.
+            </p>
+            <div class="cta-row">
+              <button type="button" class="btn-solid" id="bundleAddBtn">Shop The Bundle — ₹1,189</button>
+              <span class="save-badge">SAVE 15%</span>
+            </div>
+          </div>
+
+          <div class="bundle-visual" aria-label="Custom kit arrangement">
+            <div class="bundle-shot shot-1">
+              <img src="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_body_lotion_bottle_in_minimalist_style_exactly/screen.png" alt="Kojic + Mandelic 2.5% Body Lotion" loading="lazy" />
+            </div>
+            <div class="bundle-shot shot-2">
+              <img src="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_cleanser_bottle_in_minimalist_style_exactly_like_2/screen.png" alt="Carnitine + Niacinamide 06% Cleanser" loading="lazy" />
+            </div>
+            <div class="bundle-shot shot-3">
+              <img src="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_product_bottle_in_minimalist_style_exactly_like/screen.png" alt="Niacinamide + NMF 6.5% Body Lotion" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIP PEPTIDE COMPLEX SECTION -->
+    <section class="section-lip" id="lip-peptide">
+      <div class="container lip-grid">
+        <div class="lip-copy">
+          <div class="pill-badge">
+            <span>New Launch</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </div>
+          <h2 class="lip-heading">Lip Peptide Complex 2.5% Lip Mask</h2>
+          <p class="body-lg">
+            Advanced dermatological formulation with pycnogenol and tripeptide-1 + HA. Clinically proven to intensely hydrate, repair barrier damage, and volumize lips with absolute transparency.
+          </p>
+          <div class="lip-actions">
+            <button type="button" class="btn-solid" id="lipAddBtn">Shop Now — ₹399</button>
+            <span class="lip-note">HELPS HYDRATE AND VOLUMIZE LIPS</span>
+          </div>
+        </div>
+
+        <div class="lip-media">
+          <img src="./stitch_boring_and_basic_website/stitch_boring_and_basic_website/a_clean_professional_skincare_lip_mask_tube_in_minimalist_style_exactly_like/screen.png" alt="Lip Peptide Complex 2.5% Lip Mask" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SHOP BY CATEGORY & CONCERNS -->
+    <section class="section-categories" id="concerns">
+      <div class="container cat-grid">
+        <div>
+          <span class="kicker">CURATED SYSTEM</span>
+          <h2 class="section-title-md mb-6">Shop by Category</h2>
+          <div class="category-boxes">
+            <a href="#products" class="cat-box">Skin Care</a>
+            <a href="#products" class="cat-box">Hair Care</a>
+            <a href="#bundle" class="cat-box">Bath &amp; Body</a>
+            <a href="#lip-peptide" class="cat-box">Lip Treatment</a>
+          </div>
+        </div>
+
+        <div>
+          <span class="kicker">TARGETED SOLUTIONS</span>
+          <h2 class="section-title-md mb-6">Shop by Concerns</h2>
+          <div class="concern-chips">
+            <button type="button" class="chip" data-filter="Acne">Acne Control</button>
+            <button type="button" class="chip" data-filter="Tone">Uneven Tone</button>
+            <button type="button" class="chip" data-filter="Oily">Oiliness</button>
+            <button type="button" class="chip" data-filter="Dehydrated">Dryness</button>
+            <button type="button" class="chip" data-filter="Vitamin C">Fine Lines / Wrinkles</button>
+            <button type="button" class="chip" data-filter="Hair">Hair Fall</button>
+            <button type="button" class="chip" data-filter="Dandruff">Anti-Dandruff</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE FUTURE OF PERSONAL CARE IS HERE -->
+    <section class="section-trust" id="trust">
+      <div class="container">
+        <div class="trust-head">
+          <span class="kicker">THE DAILY LINEUP</span>
+          <h2 class="section-title">The future of personal care is here</h2>
+          <p class="body-lg trust-sub">
+            Embrace Boring and Basic, where each element is chosen for its scientific merit, offering you authentic, effective skincare solutions.
+          </p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <span class="material-symbols-outlined trust-icon" aria-hidden="true">visibility</span>
+            <h3>Transparency</h3>
+            <p>Full disclosure of ingredients used &amp; their concentration</p>
+          </div>
+          <div class="trust-card">
+            <span class="material-symbols-outlined trust-icon" aria-hidden="true">science</span>
+            <h3>Efficacy</h3>
+            <p>Formulations developed in our in-house laboratories</p>
+          </div>
+          <div class="trust-card">
+            <span class="material-symbols-outlined trust-icon" aria-hidden="true">payments</span>
+            <h3>Affordable</h3>
+            <p>Skincare, accessible to all with uncompromised quality</p>
+          </div>
+          <div class="trust-card">
+            <span class="material-symbols-outlined trust-icon" aria-hidden="true">public</span>
+            <h3>Only the best</h3>
+            <p>Ingredients sourced from certified compounding laboratories worldwide</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Boring and Basic</div>
+        <p class="footer-mode" id="viewportModeLabel">Desktop reference sequence (105 frames)</p>
+      </div>
+      <div class="footer-links">
+        <a href="#trust">Privacy Policy</a>
+        <a href="#trust">Terms of Service</a>
+        <a href="#products">Formulation Index</a>
+        <a href="#top">Back to Top ↑</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 Boring and Basic. All rights reserved. Clinical transparency above all.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>YOUR CART</h2>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <div class="bag-empty" id="bagEmpty">
+        <p>Your cart is currently empty.</p>
+        <button type="button" class="btn-outline" id="emptyAddBtn">ADD VITAMIN C SERUM — ₹549</button>
+      </div>
+      <div class="bag-list" id="bagList"></div>
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter" hidden>
+      <div class="subtotal-row">
+        <span>SUBTOTAL</span>
+        <span id="subtotalValue">₹0</span>
+      </div>
+      <p class="free-gift-note" id="freeGiftNote"></p>
+      <button type="button" class="btn-solid full-width" id="checkoutBtn">PROCEED TO CHECKOUT</button>
+    </div>
+  </aside>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Skincare AI Assistant Modal -->
+  <div class="ai-backdrop" id="aiBackdrop" hidden></div>
+  <aside class="ai-modal" id="aiModal" aria-label="Boring and Basic AI Skincare Advisor" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="ai-header-title">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h2>ASK AI · SKIN ADVISOR</h2>
+      </div>
+      <button type="button" class="drawer-close" id="aiClose" aria-label="Close AI Advisor">×</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg is-bot">
+        Hi! I'm the Boring and Basic skincare advisor. Ask me about our Vitamin C 15% Serum, routines, or which formula fits your skin.
+      </div>
+    </div>
+    <div class="ai-quick">
+      <button type="button" class="ai-chip" data-q="Which serum is best for glowing skin?">Glow routine</button>
+      <button type="button" class="ai-chip" data-q="What is in the Vitamin C 15% Serum?">Vitamin C specs</button>
+      <button type="button" class="ai-chip" data-q="Best products for oily or acne-prone skin?">Oily / acne</button>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Ask about ingredients, pH, routines..." autocomplete="off" />
+      <button type="submit" class="ai-send">Send</button>
+    </form>
+  </aside>
+
+  <script src="./script.js"></script>
+
+  <!-- Subtle unsharp-mask SVG filter for crisper scroll-sequence edges -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="crispFrame" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="0 -0.22 0 -0.22 1.88 -0.22 0 -0.22 0" preserveAlpha="true" />
+      </filter>
+    </defs>
+  </svg>
+</body>
+</html>
